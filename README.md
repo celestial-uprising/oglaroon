@@ -1,5 +1,9 @@
 # Celestial Uprising's Bleeding-Edge Release Track &nbsp; [![bluebuild build badge](https://github.com/celestial-uprising/oglaroon/actions/workflows/build.yml/badge.svg)](https://github.com/celestial-uprising/oglaroon/actions/workflows/build.yml)
 
+# REPO TRANSITIONING AWAY FROM BLUEBUILD TO PURE CFILE WORKFLOW
+# NEW IMAGES WILL BE PUSHED VERY SOON
+# IMAGE UPDATES WILL BE REGULAR AND RELIABLE
+
 # *A tiny, overcrowded world whose inhabitants spend their entire lives living inside a single tree.*
 
 ## *Fedora-Bootc Rawhide* + *Lesbidoodle Rabbit Coven Magic* = *Oglaroon*
