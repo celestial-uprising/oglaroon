@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+LOG_DIR="./build-logs"
+mkdir -p "$LOG_DIR"
+
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+LOG_FILE="$LOG_DIR/build_${TIMESTAMP}.log"
+
+echo "Logging build output to: $LOG_FILE"
+
+podman build --pull=newer -t oglaroon --cap-add=all --security-opt=label=type:container_runtime_t --device /dev/fuse -f ./oglaroon 2>&1 | tee "$LOG_FILE"

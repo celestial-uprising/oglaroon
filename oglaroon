@@ -1,0 +1,439 @@
+FROM quay.io/fedora/fedora-bootc:45 AS builder
+
+RUN dnf5 versionlock add 'kernel*-7.[4-9]*'
+
+RUN /usr/libexec/bootc-base-imagectl build-rootfs --manifest=minimal /target-rootfs
+
+FROM scratch
+
+COPY --from=builder /target-rootfs/ /
+RUN mkdir -p /tmp/stage
+COPY files/stage/ /tmp/stage/
+
+RUN dnf -y install --setopt=install_weak_deps=False /tmp/stage/zfs-release-3-2.fc45.noarch.rpm 
+
+RUN <<EORUN_DNF
+set -xeuo pipefail
+dnf -y install \
+	--setopt=install_weak_deps=False \
+        --setopt=tsflags=nodocs \
+        --setopt=keepcache=True \
+        --exclude="kernel*-7.[4-9]*" \
+7zip  \
+ImageMagick  \
+NetworkManager  \
+NetworkManager-bluetooth  \
+NetworkManager-config-connectivity-fedora  \
+NetworkManager-wifi  \
+accountsservice  \
+acl  \
+adwaita-cursor-theme  \
+adwaita-icon-theme  \
+adwaita-icon-theme-legacy  \
+adwaita-mono-fonts  \
+adwaita-sans-fonts  \
+alsa-sof-firmware  \
+alsa-ucm  \
+alsa-utils  \
+amd-gpu-firmware  \
+amd-ucode-firmware  \
+appstream  \
+at-spi2-core  \
+atheros-firmware  \
+attr  \
+audit  \
+audit-rules  \
+b43-fwcutter  \
+b43-openfwwf  \
+bash-color-prompt  \
+bash-completion  \
+bc  \
+bind-utils  \
+blueman  \
+bluez  \
+bluez-obexd  \
+bolt  \
+brcmfmac-firmware  \
+brightnessctl  \
+btrfs-progs  \
+buildah  \
+bzip2  \
+checkpolicy  \
+chrony  \
+cirrus-audio-firmware  \
+colord  \
+compsize  \
+cpp  \
+cracklib-dicts  \
+criu  \
+crypto-policies-scripts  \
+cryptsetup  \
+dbus-daemon  \
+dbus-tools  \
+dconf  \
+desktop-file-utils  \
+device-mapper-event  \
+device-mapper-persistent-data  \
+distribution-gpg-keys  \
+dmidecode  \
+dns-root-data  \
+dnsmasq  \
+dunst  \
+ethtool  \
+f2fs-tools  \
+ffmpeg-free  \
+firewalld  \
+firewalld-filesystem  \
+flatpak  \
+flatpak-selinux  \
+flatpak-session-helper  \
+fontconfig  \
+fonts-filesystem  \
+fpaste  \
+fprintd  \
+fprintd-pam  \
+freeglut  \
+freetype  \
+fuse-common  \
+fuse-overlayfs  \
+fuse3  \
+fwupd  \
+fwupd-efi  \
+fwupd-plugin-uefi-capsule-data  \
+gawk  \
+gcr3  \
+gcr3-base  \
+gd  \
+gdbm  \
+gdk-pixbuf2  \
+geoclue2  \
+git-core  \
+glib-networking  \
+glibc-gconv-extra  \
+glx-utils  \
+glycin-loaders  \
+gnupg2-scdaemon  \
+gnutls-dane  \
+google-noto-color-emoji-fonts  \
+google-noto-emoji-fonts  \
+grim  \
+grimshot  \
+groff-base  \
+gsettings-desktop-schemas  \
+gstreamer1  \
+gstreamer1-plugin-dav1d  \
+gstreamer1-plugin-libav  \
+gstreamer1-plugins-bad-free  \
+gstreamer1-plugins-base  \
+gstreamer1-plugins-good  \
+gstreamer1-plugins-good-qt6  \
+gstreamer1-plugins-ugly-free  \
+gtk-layer-shell  \
+gtk-update-icon-cache  \
+gtk3  \
+gtk4  \
+gvfs  \
+gvfs-client  \
+hdparm  \
+hicolor-icon-theme  \
+hostname  \
+imv  \
+initscripts-service  \
+intel-audio-firmware  \
+intel-gpu-firmware  \
+intel-lpmd  \
+intel-mediasdk  \
+intel-npu-firmware  \
+intel-vpl-gpu-rt  \
+intel-vsc-firmware  \
+iproute  \
+ipset  \
+iptables-nft  \
+iptstate  \
+iputils  \
+iso-codes  \
+iw  \
+iwlbluetooth-firmware  \
+iwlegacy-firmware  \
+iwlwifi-dvm-firmware  \
+iwlwifi-mld-firmware  \
+iwlwifi-mvm-firmware  \
+jq  \
+kanshi  \
+kernel-modules-extra  \
+kernel-tools  \
+keyutils  \
+kmscon-freetype  \
+kpartx  \
+less  \
+libertas-firmware  \
+liblouis-tables  \
+linux-firmware  \
+linux-firmware-whence  \
+llvm-filesystem  \
+lockdev  \
+logrotate  \
+lrzsz  \
+lsof  \
+lvm2  \
+mailcap  \
+man-db  \
+man-pages  \
+mcelog  \
+mdadm  \
+memstrack  \
+mesa-dri-drivers  \
+mesa-filesystem  \
+mesa-vulkan-drivers  \
+mkpasswd  \
+mt7xxx-firmware  \
+mtr  \
+ncurses  \
+network-manager-applet  \
+nilfs-utils  \
+nm-connection-editor  \
+nss-mdns  \
+nvidia-gpu-firmware  \
+nvme-cli  \
+oo7-daemon  \
+oo7-portal  \
+opensc  \
+openssh  \
+openssh-clients  \
+openssh-server  \
+p11-kit-server  \
+pam_oo7  \
+pam_passwdqc  \
+passim  \
+passwdqc  \
+passwdqc-utils  \
+pavucontrol  \
+pciutils  \
+pcsc-lite  \
+pcsc-lite-ccid  \
+pinentry  \
+pinentry-gnome3  \
+pinfo  \
+pipewire  \
+pipewire-alsa  \
+pipewire-config-raop  \
+pipewire-gstreamer  \
+pipewire-jack-audio-connection-kit  \
+pipewire-plugin-libcamera  \
+pipewire-pulseaudio  \
+pipewire-utils  \
+playerctl  \
+plymouth  \
+plymouth-plugin-label  \
+plymouth-plugin-two-step  \
+plymouth-scripts  \
+plymouth-system-theme  \
+plymouth-theme-spinner  \
+policycoreutils-python-utils  \
+polkit  \
+poppler-data  \
+poppler-utils  \
+prefixdevname  \
+psmisc  \
+pulseaudio-utils  \
+python-pip-wheel  \
+python-unversioned-command  \
+python3  \
+
+qt6-filesystem  \
+qt6-qtbase-common  \
+qt6-qttranslations  \
+quota  \
+realtek-firmware  \
+redhat-systemd-presets  \
+redhat-systemd-presets-common  \
+redhat-systemd-presets-desktop  \
+redhat-systemd-presets-desktop-atomic  \
+rofi  \
+rofi-themes  \
+rootfiles  \
+rsync  \
+rtkit  \
+sddm  \
+sddm-wayland-sway  \
+shadow-utils  \
+shared-mime-info  \
+slurp  \
+sos  \
+sound-theme-freedesktop  \
+spice-vdagent  \
+spice-webdavd  \
+startup-notification  \
+sudo  \
+sway  \
+sway-systemd  \
+swaybg  \
+swayidle  \
+swaylock  \
+systemd-container  \
+systemd-import-keys  \
+systemd-networkd  \
+systemd-oomd-defaults  \
+tar  \
+tcl  \
+tesseract-common  \
+tesseract-langpack-eng  \
+tesseract-tessdata-doc  \
+thermald  \
+time  \
+tiwilink-firmware  \
+toolbox  \
+tree  \
+tuned  \
+tuned-ppd  \
+tuned-switcher  \
+tzdata  \
+udftools  \
+udisks2  \
+unbound-anchor  \
+unicode-ucd  \
+unzip  \
+upower  \
+uresourced  \
+usb_modeswitch  \
+usb_modeswitch-data  \
+usbmuxd  \
+usbutils  \
+vali  \
+vim-data  \
+vim-minimal  \
+virt-what  \
+wavpack  \
+waybar  \
+wev  \
+wget2  \
+wget2-wget  \
+which  \
+whois  \
+wireguard-tools  \
+wireless-regdb  \
+wireplumber  \
+wl-clipboard  \
+wlr-randr  \
+wlsunset  \
+words  \
+wpa_supplicant  \
+xdg-dbus-proxy  \
+xdg-desktop-portal  \
+xdg-desktop-portal-gtk  \
+xdg-desktop-portal-wlr  \
+xdg-user-dirs  \
+xdg-utils  \
+xml-common  \
+xorg-x11-server-Xwayland  \
+xorg-x11-xauth  \
+xxd  \
+zip  \
+zram-generator  \
+zram-generator-defaults  \
+bat \
+buildah \
+btrfs-progs \
+btop \
+chunkah \
+driverctl \
+eza \
+gnome-keyring \
+google-noto-emoji-fonts \
+google-noto-sans-fonts \
+google-noto-serif-fonts \
+kernel-modules-extra \
+kitty \
+libseat \
+lua-lgi-compat \
+network-manager-applet \
+NetworkManager-tui \
+nmap \
+nodejs \
+npm \
+opendoas \
+openssh-server \
+pastel \
+qt6-qt5compat \
+qt6-qtvirtualkeyboard \
+qt6-qtwayland \
+rofi \
+rsync \
+seatd \
+sshfs \
+tailscale \
+virt-manager \
+xfce-polkit \
+zathura \
+zathura-plugins-all \
+zfs-dkms \
+zfs-dracut \
+zoxide
+EORUN_DNF
+
+COPY files/etc/ /etc/
+COPY files/usr/ /usr/
+
+RUN chmod +x /tmp/stage/pi-ext.sh
+RUN bash /tmp/stage/pi-ext.sh
+RUN rm /etc/profile.d/*.csh
+RUN rm /etc/profile.d/colorls.sh
+RUN update-desktop-database /usr/share/applications 2>/dev/null || true
+RUN update-mime-database /usr/share/mime 2>/dev/null || true
+RUN fc-cache -f
+
+RUN echo "oglaroon" > /etc/hostname
+RUN firewall-offline-cmd --zone=public --add-port=41641/udp
+RUN firewall-offline-cmd --zone=public --add-masquerade
+RUN firewall-offline-cmd --zone=trusted --add-interface=tailscale0
+RUN mkdir -p /etc/modprobe.d &&  printf "options zfs zfs_arc_max=21474836480\n"  > /etc/modprobe.d/zfs.conf
+
+RUN <<EORUN_SYSTEMD
+systemctl enable \
+    sshd.service \
+    NetworkManager.service \
+    systemd-resolved.service \
+    firewalld.service \
+    sddm.service \
+    tailscaled.service
+systemctl --global enable podman.socket
+EORUN_SYSTEMD
+
+RUN mkdir -p /etc/NetworkManager/conf.d && printf '[main]\ndns=none\n' > /etc/NetworkManager/conf.d/dns.conf
+RUN rm -f /etc/resolv.conf && printf 'nameserver 9.9.9.9\nnameserver 1.1.1.1\n' > /etc/resolv.conf
+RUN mkdir -p -m 0700 /var/roothome && ln -sfn var/roothome /root
+
+RUN <<EORUN_DRACUT
+KVER=$(ls /lib/modules | head -n 1)
+depmod -a "${KVER}"
+dracut --force --kver "${KVER}" \
+    --no-hostonly \
+    --add "ostree systemd" \
+    --drivers "nvme nvme_core vfat amdgpu r8169 realtek hid_generic usbhid xhci_pci plymouth" \
+    --omit "biosdevname zfs rescue bluetooth network-legacy iscsi nfs" \
+    "/lib/modules/${KVER}/initramfs.img"
+EORUN_DRACUT
+
+RUN mkdir -p -m 0755 /sysroot /usr/lib/ostree && ln -sf sysroot/ostree /ostree
+RUN printf "[composefs]\nenabled = yes\n" > /usr/lib/ostree/prepare-root.conf
+
+RUN <<EORUN_CLEANUP
+set -xeuo pipefail
+rm -rf /boot/* /boot/.[!.]* \
+       /tmp/* /tmp/.[!.]* \
+       /var/tmp/* /var/tmp/.[!.]* \
+       /var/log/* /var/log/.[!.]* \
+       /var/cache/* /var/cache/.[!.]* \
+       /var/lib/dkms \
+       /usr/share/doc/* /usr/share/info/* 2>/dev/null || true
+for p in /run/* /run/.[!.]*; do
+    [ -e "$p" ] || [ -L "$p" ] || continue
+    rm -rf "$p" 2>/dev/null || true
+done
+EORUN_CLEANUP
+
+RUN bootc container lint
+LABEL containers.bootc 1
+LABEL ostree.bootable 1
+STOPSIGNAL SIGRTMIN+3
+CMD ["/sbin/init"]

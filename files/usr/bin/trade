@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+podman save localhost/bella:latest | doas podman load

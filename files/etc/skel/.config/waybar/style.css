@@ -1,6 +1,6 @@
 * {
     font-family: 'VictorMono Nerd Font';
-    font-size: 14px;
+    font-size: 15px;
 }
 
 @define-color inactive_module_color #a9a9a9;
@@ -55,7 +55,6 @@ window#waybar.bottom button:hover {
 .modules-center > widget > label,
 .modules-right > widget > label {
     color: inherit;
-    margin: 0;
     padding: 0 10px;
 }
 
@@ -63,8 +62,6 @@ window#waybar.bottom button:hover {
 .modules-center > widget > box,
 .modules-right > widget > box {
     color: inherit;
-    margin: 0;
-    padding: 0;
 }
 
 /* If the leftmost module is a box, omit left margin and padding */
@@ -77,201 +74,4 @@ window#waybar.bottom button:hover {
 .modules-right > widget:last-child > box {
     margin-right: 0;
     padding-right: 0;
-}
-
-
-/*
- * Draw module underlines
- */
-window#waybar:not(.bottom):not(.left):not(.right) .modules-left > widget > label,
-window#waybar:not(.bottom):not(.left):not(.right) .modules-center > widget > label,
-window#waybar:not(.bottom):not(.left):not(.right) .modules-right > widget > label {
-}
-
-window#waybar.bottom .modules-left > widget > label,
-window#waybar.bottom .modules-center > widget > label,
-window#waybar.bottom .modules-right > widget > label {
-}
-
-window#waybar #window {
-}
-
-#workspaces button {
-    background-color: transparent;
-    color: #ffffff;
-}
-
-#workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#workspaces button.focused {
-    background-color: #64727D;
-}
-
-window#waybar:not(.bottom):not(.left):not(.right) #workspaces button.focused {
-}
-
-window#waybar.bottom #workspaces button.focused {
-}
-
-#workspaces button.urgent {
-    background-color: #eb4d4b;
-}
-
-#mode {
-    background-color: #64727D;
-}
-
-window#waybar:not(.bottom):not(.left):not(.right) #mode {
-}
-
-window#waybar.bottom #mode {
-}
-
-#image {
-    margin: 0;
-    padding: 0 10px;
-}
-
-#battery.charging, #battery.plugged {
-    color: #32cd32;
-}
-
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: #000000;
-    }
-}
-
-#battery.critical:not(.charging) {
-    color: #f53c3c;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-#network.disconnected,
-#pulseaudio.muted,
-#wireplumber.muted {
-    color: @inactive_module_color;
-}
-
-#tray {
-    padding: 0 5px;
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-@keyframes needs-attention {
-    to {
-        background-color: rgba(235, 77, 75, 0.5);
-    }
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    animation-name: needs-attention;
-    animation-duration: 1s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-    background-color: transparent;
-}
-
-#idle_inhibitor {
-    color: @inactive_module_color;
-}
-
-#idle_inhibitor.activated {
-    color: inherit;
-}
-
-#mpd.disconnected,
-#mpd.paused,
-#mpd.stopped {
-    color: @inactive_module_color;
-}
-
-#cpu.high,
-#temperature.critical {
-    color: #eb4d4b;
-}
-
-#language {
-    min-width: 16px;
-}
-
-#keyboard-state {
-    min-width: 16px;
-}
-
-#keyboard-state > label {
-    padding: 0 5px;
-}
-
-#keyboard-state > label.locked {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad.empty {
-	background-color: transparent;
-}
-
-
-/*
- * Module colors
- */
-#cpu {
-    color: #2ecc71;
-}
-
-#memory {
-    color: #ba55d3;
-}
-
-#disk {
-    color: #964B00;
-}
-
-#backlight {
-    color: #90b1b1;
-}
-
-#network {
-    color: #00bfff;
-}
-
-#pulseaudio,
-#wireplumber {
-    color: #f1c40f;
-}
-
-#temperature {
-    color: #f0932b;
-}
-
-#mpd {
-    color: #66cc99;
-}
-
-#mpd.paused {
-    color: #51a37a;
-}
-
-#language {
-    color: #00b093;
-}
-
-#keyboard-state {
-    color: #97e1ad;
 }

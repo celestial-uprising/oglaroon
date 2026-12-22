@@ -1,9 +1,8 @@
 cosign.key
 cosign.private
-/Containerfile
 *.iso
 *.iso-CHECKSUM
-/.bluebuild-scripts_*
+*.bluebuild*
 *.bak
-/files/aocc-tar/*.sh
-/files/aocc-rpm/*.sh
+build-logs/**
+notes/*

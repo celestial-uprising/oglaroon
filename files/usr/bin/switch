@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+doas bootc switch --transport containers-storage localhost/bella:latest

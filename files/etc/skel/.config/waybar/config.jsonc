@@ -7,11 +7,12 @@
         "clock"
     ],
     "modules-center": [
-	"niri/workspaces",
-	"niri/window"
-    ],
+	"sway/mode",
+	"sway/scratchpad",
+	"sway/workspaces",
+	"wlr/taskbar"
+    ],	
     "modules-right": [
-        "tray",
         "backlight",
         "battery",
         "power-profiles-daemon"
@@ -29,7 +30,6 @@
     },
     "clock": {
 	"format": "{:%H:%M}",
-        // "timezone": "America/New_York",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "{:%Y-%m-%d}"
     },
@@ -55,17 +55,14 @@
     },
     "battery": {
         "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
+            "warning": 25,
+            "critical": 13
         },
-        "format": "{capacity}% {icon}",
+        "format": "{icon}",
         "format-full": "{capacity}% {icon}",
         "format-charging": "{capacity}% ",
         "format-plugged": "{capacity}% ",
         "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
         "format-icons": ["", "", "", "", ""]
     },
     "battery#bat2": {

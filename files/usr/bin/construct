@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+podman build --no-cache --cap-add=all --security-opt=label=type:container_runtime_t --device /dev/fuse -t bella:latest -f $HOME/src/celestial/unique/bella/bella $HOME/src/celestial/unique/bella/.

@@ -2,6 +2,7 @@
 alias ll="ls -lAsSh"
 alias l='ls -A'
 alias grep='grep --color=auto'
+alias sudo="doas"
 
 # Distrobox
 alias db='distrobox enter'
@@ -35,8 +36,11 @@ alias pmtag='podman tag'
 
 # Git
 alias gcl='git clone'
+alias gc='git clone'
 alias gs='git status'
 alias gf='git fetch --tags --all'
 alias gpl='git pull'
-alias gc='git commit -m'
+alias gcm='git commit -m'
+alias gac='git add ./ && git commit -m'
+alias gaa='git add ./'
 alias gp='git push'
